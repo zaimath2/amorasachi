@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aktivitas — Ruang Tumbuh</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body data-page="activities">
+  <div id="appHeader"></div>
+
+  <main class="container">
+    <div class="section-head">
+      <div>
+        <h2>Aktivitas Harian & Mingguan</h2>
+        <p>Ritme terstruktur yang bisa disesuaikan dengan tahap usia anak (15 bulan–6 tahun).</p>
+      </div>
+      <div class="subtabs">
+        <button type="button" class="subtab-btn active" id="subDailyBtn" data-subtab="daily">Jadwal Harian</button>
+        <button type="button" class="subtab-btn" id="subWeeklyBtn" data-subtab="weekly">Rencana Mingguan</button>
+      </div>
+    </div>
+
+    <!-- Jadwal Harian -->
+    <div id="viewDaily">
+      <div class="card card-sm" style="margin-bottom:14px;">
+        <div class="row-between">
+          <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+            <label for="activityDatePicker" style="font-weight:700; font-size:0.86rem;">Tanggal:</label>
+            <input type="date" id="activityDatePicker" style="padding:7px 10px; border:1.5px solid var(--border); border-radius:10px; background:#FFFDFB;" />
+            <span class="tag tag-safe" id="dailyProgressPill">0 / 0 selesai</span>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" id="toggleDailyFormBtn">+ Tambah Aktivitas Harian</button>
+        </div>
+        <div class="progress-wrap" style="margin-top:10px; margin-bottom:0;">
+          <div class="progress-bar" id="dailyProgressBar" style="width:0%;"></div>
+        </div>
+      </div>
+
+      <div class="card hidden" id="dailyFormCard">
+        <h3 style="font-size:1.05rem; margin-bottom:12px;">Tambah Aktivitas Harian Baru</h3>
+        <form id="formDailyActivity" class="form-grid cols-3">
+          <div class="field">
+            <label>Waktu</label>
+            <input type="text" id="dailyTime" placeholder="Contoh: 09:30 - 10:00" required />
+          </div>
+          <div class="field">
+            <label>Rentang Usia</label>
+            <select id="dailyAge">
+              <option value="all">Semua Usia (Rutinitas)</option>
+              <option value="15-24m">15–24 Bulan</option>
+              <option value="2-3y">2–3 Tahun</option>
+              <option value="3-4y">3–4 Tahun</option>
+              <option value="4-5y">4–5 Tahun</option>
+              <option value="5-6y">5–6 Tahun</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Pendekatan</label>
+            <select id="dailyApproach">
+              <option value="Montessori">Montessori</option>
+              <option value="Reggio Emilia">Reggio Emilia</option>
+              <option value="Waldorf">Waldorf</option>
+              <option value="RIE">RIE</option>
+              <option value="Rutinitas">Rutinitas</option>
+            </select>
+          </div>
+          <div class="field span-2">
+            <label>Nama Aktivitas</label>
+            <input type="text" id="dailyTitle" placeholder="Contoh: Memindah pom-pom dengan sendok kayu" required />
+          </div>
+          <div class="field">
+            <label>Catatan / Alat</label>
+            <input type="text" id="dailyDesc" placeholder="Wadah, sendok, pengawasan..." />
+          </div>
+          <div class="span-2" style="display:flex; gap:8px;">
+            <button type="submit" class="btn btn-primary">Simpan Aktivitas</button>
+            <button type="button" class="btn btn-soft" id="cancelDailyFormBtn">Batal</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="filter-bar" id="dailyAgeFilterBar"></div>
+
+      <div class="filter-bar" id="dailyFilterBar">
+        <span class="filter-label">Pendekatan:</span>
+        <button type="button" class="pill-btn active" data-daily-filter="Semua">Semua</button>
+        <button type="button" class="pill-btn" data-daily-filter="Montessori">Montessori</button>
+        <button type="button" class="pill-btn" data-daily-filter="Reggio Emilia">Reggio Emilia</button>
+        <button type="button" class="pill-btn" data-daily-filter="Waldorf">Waldorf</button>
+        <button type="button" class="pill-btn" data-daily-filter="RIE">RIE</button>
+        <button type="button" class="pill-btn" data-daily-filter="Rutinitas">Rutinitas</button>
+      </div>
+
+      <div id="dailyListContainer"></div>
+    </div>
+
+    <!-- Rencana Mingguan -->
+    <div id="viewWeekly" class="hidden">
+      <div class="card card-sm" style="margin-bottom:14px;">
+        <div class="row-between">
+          <span style="font-size:0.88rem; color:var(--muted);">Rencana tematik Senin–Minggu agar stimulasi motorik, bahasa, sensorik, & alam seimbang.</span>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-soft btn-sm" id="resetWeeklyChecksBtn">Reset Ceklis Minggu</button>
+            <button type="button" class="btn btn-primary btn-sm" id="toggleWeeklyFormBtn">+ Tambah Aktivitas Mingguan</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card hidden" id="weeklyFormCard">
+        <h3 style="font-size:1.05rem; margin-bottom:12px;">Tambah Aktivitas Mingguan</h3>
+        <form id="formWeeklyActivity" class="form-grid cols-3">
+          <div class="field">
+            <label>Hari</label>
+            <select id="weeklyDay">
+              <option value="Senin">Senin</option>
+              <option value="Selasa">Selasa</option>
+              <option value="Rabu">Rabu</option>
+              <option value="Kamis">Kamis</option>
+              <option value="Jumat">Jumat</option>
+              <option value="Sabtu">Sabtu</option>
+              <option value="Minggu">Minggu</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Rentang Usia</label>
+            <select id="weeklyAge">
+              <option value="15-24m">15–24 Bulan</option>
+              <option value="2-3y">2–3 Tahun</option>
+              <option value="3-4y">3–4 Tahun</option>
+              <option value="4-5y">4–5 Tahun</option>
+              <option value="5-6y">5–6 Tahun</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Pendekatan</label>
+            <select id="weeklyApproach">
+              <option value="Montessori">Montessori</option>
+              <option value="Reggio Emilia">Reggio Emilia</option>
+              <option value="Waldorf">Waldorf</option>
+              <option value="RIE">RIE</option>
+            </select>
+          </div>
+          <div class="field span-2">
+            <label>Judul Aktivitas</label>
+            <input type="text" id="weeklyTitle" placeholder="Contoh: Melukis dengan es batu berwarna alami" required />
+          </div>
+          <div class="field">
+            <label>Fokus Stimulasi</label>
+            <input type="text" id="weeklyDesc" placeholder="Sensorik, bahasa, motorik..." />
+          </div>
+          <div class="span-2" style="display:flex; gap:8px;">
+            <button type="submit" class="btn btn-primary">Simpan</button>
+            <button type="button" class="btn btn-soft" id="cancelWeeklyFormBtn">Batal</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="filter-bar" id="weeklyAgeFilterBar"></div>
+
+      <div class="grid-2" id="weeklyGridContainer"></div>
+    </div>
+  </main>
+
+  <div id="appMobileNav"></div>
+  <div id="appSharedModals"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/pages.js"></script>
+</body>
+</html>

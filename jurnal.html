@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jurnal Foto — Ruang Tumbuh</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body data-page="journal">
+  <div id="appHeader"></div>
+
+  <main class="container">
+    <div class="section-head">
+      <div>
+        <h2>Jurnal & Dokumentasi Foto</h2>
+        <p>Simpan foto bergaya polaroid, cerita proses belajar, dan kata-kata lucu si kecil.</p>
+      </div>
+      <button type="button" class="btn btn-primary btn-sm" id="toggleJournalFormBtn">+ Tambah Momen Baru</button>
+    </div>
+
+    <div class="card hidden" id="journalFormCard">
+      <h3 style="font-size:1.12rem; margin-bottom:12px;">Abadikan Momen Baru</h3>
+      <form id="formJournal" class="form-grid cols-2">
+        <div class="field">
+          <label>Judul Momen</label>
+          <input type="text" id="journalTitle" placeholder="Contoh: Pertama kali menuang air sendiri!" required />
+        </div>
+        <div class="field">
+          <label>Tanggal</label>
+          <input type="date" id="journalDate" required />
+        </div>
+        <div class="field">
+          <label>Pendekatan / Kategori</label>
+          <select id="journalTag">
+            <option value="Montessori">Montessori</option>
+            <option value="Reggio Emilia">Reggio Emilia</option>
+            <option value="Waldorf">Waldorf</option>
+            <option value="RIE">RIE</option>
+            <option value="Momen Harian">Momen Harian</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Upload Foto (otomatis dikompresi)</label>
+          <input type="file" id="journalPhoto" accept="image/*" />
+          <img id="journalPhotoPreview" class="photo-preview hidden" alt="Pratinjau foto" />
+        </div>
+        <div class="field span-2">
+          <label>Cerita / Observasi Orang Tua</label>
+          <textarea id="journalStory" placeholder="Ceritakan ekspresi, hal yang dicoba, atau perkembangan yang terlihat hari ini..." required></textarea>
+        </div>
+        <div class="field span-2">
+          <label>Kata Baru / Kutipan Lucu (opsional)</label>
+          <input type="text" id="journalQuote" placeholder='Contoh: "Mamam!" sambil menunjuk pisang' />
+        </div>
+        <div class="span-2" style="display:flex; gap:8px;">
+          <button type="submit" class="btn btn-primary">Simpan ke Jurnal</button>
+          <button type="button" class="btn btn-soft" id="cancelJournalFormBtn">Batal</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="filter-bar" id="journalFilterBar">
+      <button type="button" class="pill-btn active" data-journal-filter="Semua">Semua</button>
+      <button type="button" class="pill-btn" data-journal-filter="Montessori">Montessori</button>
+      <button type="button" class="pill-btn" data-journal-filter="Reggio Emilia">Reggio Emilia</button>
+      <button type="button" class="pill-btn" data-journal-filter="Waldorf">Waldorf</button>
+      <button type="button" class="pill-btn" data-journal-filter="RIE">RIE</button>
+      <button type="button" class="pill-btn" data-journal-filter="Momen Harian">Momen Harian</button>
+      <input type="search" id="journalSearch" placeholder="Cari momen..." style="margin-left:auto; min-width:180px; padding:7px 12px; border:1px solid var(--border); border-radius:999px; background:#FFFDFB; font-size:0.84rem;" />
+    </div>
+
+    <div class="polaroid-grid" id="journalGridContainer"></div>
+  </main>
+
+  <div class="modal-backdrop" id="lightboxModal">
+    <div class="modal-box" style="max-width:680px;">
+      <button class="modal-close" id="closeLightboxModal" type="button" aria-label="Tutup">&times;</button>
+      <div id="lightboxContent"></div>
+    </div>
+  </div>
+
+  <div id="appMobileNav"></div>
+  <div id="appSharedModals"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/pages.js"></script>
+</body>
+</html>

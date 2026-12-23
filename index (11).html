@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Beranda — Ruang Tumbuh</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body data-page="home">
+  <div id="appHeader"></div>
+
+  <main class="container">
+    <div class="hero">
+      <div>
+        <div class="hero-badge" id="heroAgeBadge">🌱 Usia 17 Bulan</div>
+        <h1 id="heroTitle">Halo, Bunda & Si Kecil!</h1>
+        <p id="heroNote">Setiap hari adalah petualangan penuh cinta.</p>
+      </div>
+      <div style="display:flex; flex-wrap:wrap; gap:8px;">
+        <a class="btn btn-primary" href="jurnal.html">+ Simpan Momen</a>
+        <a class="btn btn-terracotta" href="makan.html">+ Catat Makan</a>
+      </div>
+    </div>
+
+    <div class="allergy-banner" id="homeAllergyBanner">
+      <div class="allergy-banner-left">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#B95D5D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0; margin-top:2px;">
+          <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>
+        </svg>
+        <div>
+          <strong>Pengingat Pantangan Alergi:</strong>
+          <div id="homeAllergyList" style="font-size:0.88rem; margin-top:4px;"></div>
+        </div>
+      </div>
+      <a class="btn btn-danger-soft btn-sm" href="makan.html">Kelola Alergi</a>
+    </div>
+
+    <div class="grid-4" style="margin-bottom:18px;">
+      <a class="stat-card" href="aktivitas.html">
+        <div class="stat-label">Aktivitas Hari Ini</div>
+        <div class="stat-value" id="statActivities">0/0</div>
+        <div class="stat-sub">Ritme sesuai usia</div>
+      </a>
+      <a class="stat-card" href="ceklist.html">
+        <div class="stat-label">Ceklist Usia Saat Ini</div>
+        <div class="stat-value" id="statChecklist">0%</div>
+        <div class="stat-sub" id="statChecklistSub">0/0 tercapai</div>
+      </a>
+      <a class="stat-card" href="makan.html">
+        <div class="stat-label">Makan Hari Ini</div>
+        <div class="stat-value" id="statFoodToday">0</div>
+        <div class="stat-sub" id="statFoodSub">Belum ada catatan</div>
+      </a>
+      <a class="stat-card" href="jurnal.html">
+        <div class="stat-label">Jurnal Foto</div>
+        <div class="stat-value" id="statJournal">0</div>
+        <div class="stat-sub">Momen tersimpan</div>
+      </a>
+    </div>
+
+    <!-- Peta Perkembangan 15 Bulan - 6 Tahun -->
+    <div class="card">
+      <div class="row-between" style="margin-bottom:12px;">
+        <div>
+          <h3 style="font-size:1.15rem;">Peta Perkembangan (15 Bulan – 6 Tahun)</h3>
+          <p style="font-size:0.82rem; color:var(--muted);">Klik rentang usia mana saja untuk langsung melihat ceklistnya.</p>
+        </div>
+        <a class="btn btn-soft btn-sm" href="ceklist.html?usia=all">Lihat Semua Usia</a>
+      </div>
+      <div class="grid-5" id="homeAgeRoadmap"></div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="row-between" style="margin-bottom:12px;">
+          <h3 style="font-size:1.15rem;">Aktivitas Hari Ini</h3>
+          <a class="btn btn-soft btn-sm" href="aktivitas.html">Lihat Semua</a>
+        </div>
+        <div id="homeTodayActivities"></div>
+      </div>
+
+      <div class="card">
+        <div class="row-between" style="margin-bottom:12px;">
+          <h3 style="font-size:1.15rem;">Jurnal Makan Hari Ini</h3>
+          <a class="btn btn-soft btn-sm" href="makan.html">Catat Menu</a>
+        </div>
+        <div id="homeTodayFood"></div>
+      </div>
+    </div>
+
+    <div class="card" style="background: var(--bg-soft);">
+      <div class="row-between">
+        <div>
+          <h3 style="font-size:1.05rem;">Cadangkan Data Pribadi</h3>
+          <p style="font-size:0.84rem; color:var(--muted);">Semua data tersimpan privat hanya di browser perangkat ini.</p>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-soft btn-sm" id="btnExportJsonHome">Ekspor Backup (.json)</button>
+          <button type="button" class="btn btn-soft btn-sm" id="btnImportJsonTrigger">Pulihkan Backup</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="appMobileNav"></div>
+  <div id="appSharedModals"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/pages.js"></script>
+</body>
+</html>

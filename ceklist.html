@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ceklist Perkembangan — Ruang Tumbuh</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body data-page="checklist">
+  <div id="appHeader"></div>
+
+  <main class="container">
+    <div class="section-head">
+      <div>
+        <h2>Ceklist Perkembangan (15 Bulan – 6 Tahun)</h2>
+        <p>Pantau tonggak tumbuh kembang secara santai sesuai ritme unik anak hingga siap masuk SD.</p>
+      </div>
+      <button type="button" class="btn btn-primary btn-sm" id="toggleMilestoneFormBtn">+ Tambah Ceklist Kustom</button>
+    </div>
+
+    <div class="card card-sm">
+      <div class="row-between">
+        <strong style="font-size:0.94rem;" id="msSummaryTitle">Progres Keseluruhan</strong>
+        <span class="tag tag-safe" id="msOverallBadge">0 / 0 (0%)</span>
+      </div>
+      <div class="progress-wrap">
+        <div class="progress-bar" id="msOverallBar" style="width:0%;"></div>
+      </div>
+
+      <div style="font-size:0.78rem; font-weight:700; color:var(--muted); margin:12px 0 6px;">Ringkasan Tiap Rentang Usia:</div>
+      <div class="grid-5" id="msAllAgesSummary"></div>
+
+      <div style="font-size:0.78rem; font-weight:700; color:var(--muted); margin:12px 0 6px;">Rincian Aspek (Filter Aktif):</div>
+      <div class="grid-3" id="msDomainBars"></div>
+    </div>
+
+    <div class="card hidden" id="milestoneFormCard">
+      <h3 style="font-size:1.05rem; margin-bottom:12px;">Tambah Tonggak Perkembangan Baru</h3>
+      <form id="formMilestone" class="form-grid cols-3">
+        <div class="field">
+          <label>Rentang Usia</label>
+          <select id="msAgeGroup">
+            <option value="15-24m">15–24 Bulan</option>
+            <option value="2-3y">2–3 Tahun</option>
+            <option value="3-4y">3–4 Tahun</option>
+            <option value="4-5y">4–5 Tahun</option>
+            <option value="5-6y">5–6 Tahun</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Aspek Perkembangan</label>
+          <select id="msDomain">
+            <option value="Motorik Kasar">Motorik Kasar</option>
+            <option value="Motorik Halus">Motorik Halus</option>
+            <option value="Bahasa & Komunikasi">Bahasa & Komunikasi</option>
+            <option value="Kognitif">Kognitif</option>
+            <option value="Sosial & Kemandirian">Sosial & Kemandirian</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Label Usia</label>
+          <input type="text" id="msAgeLabel" placeholder="Contoh: 2–3 Thn" />
+        </div>
+        <div class="field span-2">
+          <label>Kemampuan / Indikator</label>
+          <input type="text" id="msText" placeholder="Contoh: Bisa menyebutkan warna merah, kuning, dan biru" required />
+        </div>
+        <div style="display:flex; align-items:flex-end; gap:8px;">
+          <button type="submit" class="btn btn-primary">Simpan Ceklist</button>
+          <button type="button" class="btn btn-soft" id="cancelMilestoneFormBtn">Batal</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="filter-bar" id="msAgeFilterBar"></div>
+
+    <div class="filter-bar" id="msFilterBar">
+      <span class="filter-label">Aspek:</span>
+      <button type="button" class="pill-btn active" data-ms-domain="Semua">Semua</button>
+      <button type="button" class="pill-btn" data-ms-domain="Motorik Kasar">Motorik Kasar</button>
+      <button type="button" class="pill-btn" data-ms-domain="Motorik Halus">Motorik Halus</button>
+      <button type="button" class="pill-btn" data-ms-domain="Bahasa & Komunikasi">Bahasa & Komunikasi</button>
+      <button type="button" class="pill-btn" data-ms-domain="Kognitif">Kognitif</button>
+      <button type="button" class="pill-btn" data-ms-domain="Sosial & Kemandirian">Sosial & Kemandirian</button>
+    </div>
+
+    <div class="filter-bar" id="msStatusBar">
+      <span class="filter-label">Status:</span>
+      <button type="button" class="pill-btn active" data-ms-status="all">Semua</button>
+      <button type="button" class="pill-btn" data-ms-status="done">Tercapai</button>
+      <button type="button" class="pill-btn" data-ms-status="todo">Belum</button>
+    </div>
+
+    <div id="milestoneListContainer"></div>
+
+    <p class="note-disclaimer">
+      Catatan: Setiap anak berkembang dengan kecepatannya masing-masing. Ceklist ini disusun sebagai panduan stimulasi dan dokumentasi orang tua, bukan alat diagnosis medis. Apabila ada keraguan terkait tumbuh kembang, konsultasikan bersama dokter anak atau posyandu terdekat.
+    </p>
+  </main>
+
+  <div id="appMobileNav"></div>
+  <div id="appSharedModals"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/pages.js"></script>
+</body>
+</html>

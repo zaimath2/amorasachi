@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kurikulum — Ruang Tumbuh</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body data-page="curriculum">
+  <div id="appHeader"></div>
+
+  <main class="container">
+    <div class="section-head">
+      <div>
+        <h2>Kurikulum Golden Age (4 Pendekatan)</h2>
+        <p>Panduan terpadu Montessori, Reggio Emilia, Waldorf, dan RIE untuk rentang 15 bulan hingga 6 tahun.</p>
+      </div>
+    </div>
+
+    <div class="filter-bar" id="curriculumAgeBar"></div>
+    <div class="age-hint-box" id="curriculumAgeHint"></div>
+
+    <div class="grid-2" id="curriculumGrid"></div>
+
+    <div class="card">
+      <h3 style="font-size:1.15rem; margin-bottom:6px;">Catatan Prinsip & Fokus Keluarga</h3>
+      <p style="font-size:0.84rem; color:var(--muted); margin-bottom:12px;">Catat tema bulan ini, minat terbaru anak, atau penyesuaian metode di rumah.</p>
+      <form id="formCurriculumNote" style="display:flex; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+        <input type="text" id="curriculumNoteInput" placeholder="Contoh: Bulan ini fokus melatih makan sendiri dengan sendok..." style="flex:1; min-width:220px; padding:10px 12px; border:1.5px solid var(--border); border-radius:12px; background:#FFFDFB;" required />
+        <select id="curriculumNoteTag" style="padding:10px 12px; border:1.5px solid var(--border); border-radius:12px; background:#FFFDFB;">
+          <option value="Montessori">Montessori</option>
+          <option value="Reggio Emilia">Reggio Emilia</option>
+          <option value="Waldorf">Waldorf</option>
+          <option value="RIE">RIE</option>
+          <option value="Umum">Umum</option>
+        </select>
+        <button type="submit" class="btn btn-primary">Tambah Catatan</button>
+      </form>
+      <div id="curriculumNotesList"></div>
+    </div>
+  </main>
+
+  <div id="appMobileNav"></div>
+  <div id="appSharedModals"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/pages.js"></script>
+</body>
+</html>

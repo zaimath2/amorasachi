@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Makan & Alergi — Ruang Tumbuh</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body data-page="food">
+  <div id="appHeader"></div>
+
+  <main class="container">
+    <div class="section-head">
+      <div>
+        <h2>Jurnal Makan & Pantau Alergi</h2>
+        <p>Catat menu harian, porsi makan, makanan uji coba baru, serta pantau alergen dengan cepat.</p>
+      </div>
+    </div>
+
+    <div class="allergy-banner" style="display:block;">
+      <div class="row-between" style="margin-bottom:8px;">
+        <strong style="font-size:0.98rem;">⚠️ Daftar Pantangan Alergi Anak</strong>
+        <span style="font-size:0.78rem;">Otomatis muncul sebagai peringatan di Beranda & Form Menu</span>
+      </div>
+      <div class="allergen-chip-list" id="allergenChipsContainer"></div>
+      <form id="formAddAllergen" style="display:flex; flex-wrap:wrap; gap:8px; margin-top:12px;">
+        <input type="text" id="newAllergenName" placeholder="Tambah alergen lain (misal: Udang, Telur, Kacang)" style="flex:1; min-width:210px; padding:8px 12px; border:1px solid #E6BABA; border-radius:999px; background:#fff;" required />
+        <input type="text" id="newAllergenNote" placeholder="Catatan singkat/reaksi (opsional)" style="flex:1; min-width:190px; padding:8px 12px; border:1px solid #E6BABA; border-radius:999px; background:#fff;" />
+        <button type="submit" class="btn btn-danger-soft btn-sm">+ Tambah Alergen</button>
+      </form>
+      <div id="allergenDetailNotes" style="font-size:0.8rem; margin-top:10px; color:#7D3333;"></div>
+    </div>
+
+    <div class="card">
+      <div class="row-between" style="margin-bottom:12px;">
+        <h3 style="font-size:1.15rem;" id="foodFormTitle">Catat Menu Makanan</h3>
+        <button type="button" class="btn btn-soft btn-sm hidden" id="cancelFoodEditBtn">Batal Edit</button>
+      </div>
+      <form id="formFood" class="form-grid cols-3">
+        <div class="field">
+          <label>Tanggal</label>
+          <input type="date" id="foodDate" required />
+        </div>
+        <div class="field">
+          <label>Waktu Makan</label>
+          <select id="foodTime">
+            <option value="Sarapan">Sarapan</option>
+            <option value="Camilan Pagi">Camilan Pagi</option>
+            <option value="Makan Siang">Makan Siang</option>
+            <option value="Camilan Sore">Camilan Sore</option>
+            <option value="Makan Malam">Makan Malam</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Kategori Bahan Utama</label>
+          <select id="foodCategory">
+            <option value="Protein Hewani">Protein Hewani</option>
+            <option value="Protein Nabati">Protein Nabati</option>
+            <option value="Karbohidrat">Karbohidrat</option>
+            <option value="Sayur & Buah">Sayur & Buah</option>
+            <option value="Produk Susu">Produk Susu</option>
+            <option value="Camilan / Lainnya">Camilan / Lainnya</option>
+          </select>
+        </div>
+        <div class="field span-2">
+          <label>Menu / Bahan Makanan</label>
+          <input type="text" id="foodMenu" placeholder="Contoh: Nasi tim ayam, brokoli kukus, wortel, minyak zaitun" required />
+          <div class="inline-warning hidden" id="liveAllergenWarning"></div>
+        </div>
+        <div class="field">
+          <label>Porsi / Lahap Makan</label>
+          <select id="foodAppetite">
+            <option value="Lahap">Lahap (Habis)</option>
+            <option value="Biasa">Biasa (Sebagian besar)</option>
+            <option value="Sedikit">Sedikit</option>
+            <option value="Menolak">Menolak</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Status Reaksi Alergi</label>
+          <select id="foodStatus">
+            <option value="Aman">Aman (Tidak ada gejala)</option>
+            <option value="Waspada">Waspada (Sedang diamati / 3-Day Wait)</option>
+            <option value="Alergi">Reaksi Alergi (Muncul gejala)</option>
+          </select>
+        </div>
+        <div class="field span-2">
+          <label>Catatan Reaksi / Gejala / Info Tambahan</label>
+          <input type="text" id="foodNotes" placeholder="Contoh: Tidak ada ruam/gatal, atau: muncul bintik merah di pipi setelah 1 jam." />
+        </div>
+        <div class="span-2" style="display:flex; align-items:center; gap:8px;">
+          <input type="checkbox" id="foodIsNew" class="check-box" style="width:18px; height:18px; margin:0;" />
+          <label for="foodIsNew" style="font-size:0.84rem; font-weight:600; cursor:pointer;">Tandai sebagai bahan uji coba baru (pantau 3 hari)</label>
+        </div>
+        <div style="display:flex; justify-content:flex-end;">
+          <button type="submit" class="btn btn-primary" id="foodSubmitBtn">Simpan Catatan</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="card">
+      <div class="row-between" style="margin-bottom:12px;">
+        <h3 style="font-size:1.15rem;">Riwayat Makan & Reaksi</h3>
+        <span id="foodCountSummary" style="font-size:0.82rem; color:var(--muted);">0 catatan</span>
+      </div>
+
+      <div class="filter-bar" id="foodFilterBar">
+        <button type="button" class="pill-btn active" data-food-filter="Semua">Semua</button>
+        <button type="button" class="pill-btn" data-food-filter="Aman">Aman</button>
+        <button type="button" class="pill-btn" data-food-filter="Waspada">Waspada</button>
+        <button type="button" class="pill-btn" data-food-filter="Alergi">Reaksi Alergi</button>
+        <button type="button" class="pill-btn" data-food-filter="Baru">Uji Coba Baru</button>
+        <input type="search" id="foodSearch" placeholder="Cari menu atau bahan..." style="margin-left:auto; min-width:190px; padding:7px 12px; border:1px solid var(--border); border-radius:999px; background:#FFFDFB; font-size:0.84rem;" />
+      </div>
+
+      <div id="foodListContainer"></div>
+      <p class="note-disclaimer">
+        Tips keamanan: Jika muncul gejala reaksi berat (seperti sesak napas, bengkak di bibir/wajah, muntah terus-menerus, atau lemas mendadak), segera bawa anak ke fasilitas kesehatan terdekat.
+      </p>
+    </div>
+  </main>
+
+  <div id="appMobileNav"></div>
+  <div id="appSharedModals"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/pages.js"></script>
+</body>
+</html>
