@@ -789,3 +789,30 @@ button, input, select, textarea {
   font-size: 0.86rem;
   margin-bottom: 16px;
 }
+.sync-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-size: 0.73rem;
+  font-weight: 700;
+  border: 1px solid var(--border);
+  background: var(--bg-soft);
+  color: var(--muted);
+  white-space: nowrap;
+}
+.sync-pill.ok {
+  background: var(--sage-soft);
+  border-color: #C7D8CC;
+  color: #3E664B;
+}
+.sync-pill.saving {
+  background: var(--amber-soft);
+  border-color: #EAD2A8;
+  color: #8F6021;
+}
+.sync-pill.error {
+  background: var(--rose-soft);
+  border-color: #EBC4C4;
+  color: var(--rose);
+}
